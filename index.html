@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>策略 G — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Unbounded:wght@400;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="hd-left">
+      <div class="logo">
+        <span class="logo-g">G</span>
+        <span class="logo-label">策略<br><em>波動適應版</em></span>
+      </div>
+    </div>
+    <div class="hd-right">
+      <div class="mode-badge" id="modeBadge">—</div>
+      <div class="clock" id="clock">00:00:00</div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ① 訊號橫幅 -->
+    <div class="signal-banner" id="signalBanner">
+      <div class="sb-icon" id="sbIcon">⬤</div>
+      <div class="sb-body">
+        <div class="sb-title" id="sbTitle">載入中…</div>
+        <div class="sb-note"  id="sbNote"></div>
+      </div>
+      <div class="sb-action" id="sbAction"></div>
+    </div>
+
+    <!-- ② 圖表 -->
+    <div class="chart-card">
+      <div class="chart-topbar">
+        <span class="chart-title">QQQ 近 60 日</span>
+        <div class="legend" id="chartLegend">
+          <!-- 動態產生 -->
+        </div>
+      </div>
+      <div class="chart-area">
+        <canvas id="priceChart"></canvas>
+      </div>
+    </div>
+
+    <!-- ③ 關鍵價位列 -->
+    <div class="levels-grid" id="levelsGrid">
+      <!-- 動態產生 -->
+    </div>
+
+    <!-- ④ 組合狀態卡片 -->
+    <div class="stat-grid">
+      <div class="stat-card" id="scBeta">
+        <div class="sc-label">組合 Beta</div>
+        <div class="sc-value" id="statBeta">—</div>
+        <div class="sc-sub">目標 1.2</div>
+      </div>
+      <div class="stat-card">
+        <div class="sc-label">QLD 佔比</div>
+        <div class="sc-value" id="statQldPct">—</div>
+        <div class="sc-sub">目標 60%</div>
+      </div>
+      <div class="stat-card">
+        <div class="sc-label">QLD 市值</div>
+        <div class="sc-value" id="statQldVal">—</div>
+        <div class="sc-sub" id="statQldShares">— 股</div>
+      </div>
+      <div class="stat-card">
+        <div class="sc-label">閒置資金</div>
+        <div class="sc-value" id="statIdle">—</div>
+        <div class="sc-sub">現金 + TLT</div>
+      </div>
+      <div class="stat-card">
+        <div class="sc-label">TLT 市值</div>
+        <div class="sc-value" id="statTltVal">—</div>
+        <div class="sc-sub" id="statTltShares">— 股</div>
+      </div>
+      <div class="stat-card stat-total">
+        <div class="sc-label">總資產</div>
+        <div class="sc-value" id="statTotal">—</div>
+        <div class="sc-sub" id="statUpdate">—</div>
+      </div>
+    </div>
+
+    <!-- ⑤ 更新持倉 -->
+    <div class="form-card">
+      <div class="fc-title">更新持倉 <span class="fc-hint">交易後才需填寫</span></div>
+      <div class="fc-body">
+        <div class="fc-field">
+          <label>QLD 股數</label>
+          <input type="number" id="inQld" placeholder="0" min="0" step="1" />
+        </div>
+        <div class="fc-field">
+          <label>現金 USD</label>
+          <input type="number" id="inCash" placeholder="0.00" min="0" step="0.01" />
+        </div>
+        <div class="fc-field">
+          <label>TLT 股數</label>
+          <input type="number" id="inTlt" placeholder="0" min="0" step="1" />
+        </div>
+        <button class="fc-btn" id="fcBtn" onclick="submitPortfolio()">
+          <span id="fcBtnText">確認更新</span>
+        </button>
+      </div>
+      <div class="fc-feedback" id="fcFeedback"></div>
+    </div>
+
+    <footer>
+      <span>資料日期：<b id="fLastDate">—</b></span>
+      <span>計算時間：<b id="fCalcTime">—</b></span>
+    </footer>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
