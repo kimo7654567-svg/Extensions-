@@ -3,7 +3,7 @@
 //  ★ 修改下方 GAS_URL 為你的 Apps Script 部署網址
 // ============================================================
 
-const GAS_URL = 'YOUR_APPS_SCRIPT_URL_HERE';
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbw6K0qgaE1Tyw4k5D35ONk_N85Whr29fZ-Lfyn0DcIB5V-3o6elYd6xl27yOhXrPM4m/exec';
 
 // ── 時鐘 ─────────────────────────────────────────────────────
 (function startClock() {
